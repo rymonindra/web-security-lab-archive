@@ -1,8 +1,8 @@
 <?php
-// নতুন ক্রিয়েট হওয়া 'ripon' ইউজারের ক্রেডেনশিয়ালস দিয়ে কানেকশন সেটআপ
+// Copy values from your local config; never commit real credentials.
 $host = "localhost";
-$user = "ripon";
-$password = "ripon123"; 
+$user = getenv('DB_USER') ?: 'your_db_user';
+$password = getenv('DB_PASS') ?: 'your_db_password';
 $database = "cyber_lab";
 
 $conn = new mysqli($host, $user, $password, $database);
