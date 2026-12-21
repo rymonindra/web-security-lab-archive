@@ -12,7 +12,7 @@ An intentionally vulnerable PHP/MySQL lab for learning common web attacks (SQL i
 - `attendance-system/attendance-ms/` — a faculty attendance management app (PHP/MySQL) with intentionally vulnerable login code for lab practice.
 - `attendance-system/attacker/` — attacker-side helper pages used in the lab exercises.
 - `profile.php` and `sheet.php` — standalone PHP lab pages at the repository root.
-- `labproject.zip` and `attandance-sys.zip` — archived snapshots of the lab projects.
+- `labproject.zip` and `attendance-system.zip` — archived snapshots of the lab projects.
 - `schema.sql` — tested database schema and seed data for both apps.
 - `db.php` — database connection for the root lab pages (credentials from environment variables).
 - `config.example.php` — example database configuration with placeholders.
@@ -103,7 +103,7 @@ cyber-security-lab/
 ├── profile.php             # standalone lab page
 ├── sheet.php               # standalone lab page
 ├── labproject.zip          # archived lab snapshot
-├── attandance-sys.zip      # archived lab snapshot
+├── attendance-system.zip      # archived lab snapshot
 ├── config.example.php      # example DB config (placeholders only)
 ├── SECURITY.md
 ├── LICENSE
