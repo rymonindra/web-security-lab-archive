@@ -1,4 +1,3 @@
-cat << 'EOF' > /var/www/html/labproject/mysocial/profile.php
 <?php
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
@@ -161,4 +160,3 @@ try {
     </div>
 </body>
 </html>
-EOF
