@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $teacher = $result->fetch_assoc();
         $_SESSION['teacher_id'] = $teacher['id'];
         $_SESSION['teacher_name'] = $teacher['name'];
-        setcookie("PHPSESSID_LAB", "session_token_xyz_authenticated_user_secret", time() + 3600, "/");
+        setcookie("PHPSESSID_LAB", bin2hex(random_bytes(16)), time() + 3600, "/");
         header("Location: dashboard.php");
         exit();
     } else {
@@ -118,7 +118,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         </div>
         
         <div class="login-padded-content">
-            <h3>Faculty Portal Portal Secure Sign In</h3>
+            <h3>Faculty Portal Secure Sign In</h3>
             
             <?php if(!empty($error)) echo "<div class='custom-error-alert'>$error</div>"; ?>
             
