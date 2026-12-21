@@ -6,10 +6,13 @@ An intentionally vulnerable PHP/MySQL lab for learning common web attacks (SQL i
 
 ## What this repository contains
 
+- `mysocial/` — a small social network lab app (register, login, posts, comments, likes, search, profile) with intentionally vulnerable code for practice.
 - `attandance-sys/attendance-ms/` — a faculty attendance management app (PHP/MySQL) with intentionally vulnerable login code for lab practice.
 - `attandance-sys/attacker/` — attacker-side helper pages used in the lab exercises.
 - `profile.php` and `sheet.php` — standalone PHP lab pages at the repository root.
 - `labproject.zip` and `attandance-sys.zip` — archived snapshots of the lab projects.
+- `schema.sql` — tested database schema and seed data for both apps.
+- `db.php` — database connection for the root lab pages (credentials from environment variables).
 - `config.example.php` — example database configuration with placeholders.
 
 Note: the folder name `attandance-sys` is misspelled; the spelling is kept for now so existing links and paths do not break.
@@ -23,71 +26,31 @@ Note: the folder name `attandance-sys` is misspelled; the spelling is kept for n
 ## Setup
 
 1. Clone this repository into your local web root (or any local folder if you use the PHP built-in server).
-2. Start MySQL/MariaDB and create the lab database and a local database user with your own password:
+2. Start MySQL/MariaDB and create a local database user with your own password:
 
    ```sql
-   CREATE DATABASE IF NOT EXISTS cyber_lab;
    CREATE USER 'your_db_user'@'localhost' IDENTIFIED BY 'your_db_password';
    GRANT ALL PRIVILEGES ON cyber_lab.* TO 'your_db_user'@'localhost';
    FLUSH PRIVILEGES;
-   USE cyber_lab;
    ```
 
-3. Create the tables:
-
-   ```sql
-   CREATE TABLE users (
-       id INT AUTO_INCREMENT PRIMARY KEY,
-       username VARCHAR(50) NOT NULL UNIQUE,
-       password VARCHAR(255) NOT NULL
-   );
-
-   CREATE TABLE posts (
-       id INT AUTO_INCREMENT PRIMARY KEY,
-       user_id INT NOT NULL,
-       content TEXT NOT NULL,
-       created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-       FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
-   );
-
-   CREATE TABLE comments (
-       id INT AUTO_INCREMENT PRIMARY KEY,
-       post_id INT NOT NULL,
-       user_id INT NOT NULL,
-       content TEXT NOT NULL,
-       created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-       FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE,
-       FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
-   );
-   ```
-
-4. Seed sample users first, so the foreign keys in the sample posts and comments pass. Use your own local passwords — the values below are placeholders:
-
-   ```sql
-   INSERT INTO users (id, username, password) VALUES
-       (1, 'alice', 'change-me'),
-       (2, 'bob', 'change-me');
-   ```
-
-5. Seed sample posts and comments:
-
-   ```sql
-   INSERT INTO posts (id, user_id, content) VALUES
-       (1, 1, 'Hello, this is a sample post for the lab.');
-
-   INSERT INTO comments (post_id, user_id, content) VALUES
-       (1, 2, 'Sample comment for testing.');
-   ```
-
-6. Configure database credentials locally — never commit real credentials. Copy `config.example.php` to a local untracked `config.php`, or set the `DB_USER` and `DB_PASS` environment variables used by `attandance-sys/attendance-ms/db.php`.
-7. If (and only if) an uploads folder needs to be writable, give the web-server user write access to that folder only, with least-privilege permissions. Do not make the whole project world-writable.
-8. Start the server. With the PHP built-in server, for example:
+3. Import the tested schema and seed data (creates the `cyber_lab` database, all tables for both apps, and sample users/teacher/students with placeholder password `change-me`):
 
    ```bash
-   php -S localhost:8000
+   mysql -u your_db_user -p < schema.sql
    ```
 
-9. Verify the setup: open the local URL (for example `http://localhost:8000/attandance-sys/attendance-ms/login.php`) and confirm the login page loads.
+4. Configure database credentials locally — never commit real credentials. Set the `DB_USER` and `DB_PASS` environment variables used by the `db.php` files, or copy `config.example.php` to a local untracked `config.php` for reference.
+5. If (and only if) an uploads folder needs to be writable, give the web-server user write access to that folder only, with least-privilege permissions. Do not make the whole project world-writable.
+6. Start the server with the credentials in the environment. With the PHP built-in server, for example:
+
+   ```bash
+   DB_USER=your_db_user DB_PASS=your_db_password php -S localhost:8000
+   ```
+
+7. Verify the setup:
+   - Social lab: open `http://localhost:8000/mysocial/login.php` and log in as `alice` / `change-me`.
+   - Attendance app: open `http://localhost:8000/attandance-sys/attendance-ms/login.php` and log in as `teacher1` / `change-me`.
 
 ## Attack examples and defenses
 
@@ -129,9 +92,12 @@ A forged form on an attacker page that submits to the lab app using the victim's
 
 ```text
 cyber-security-lab/
+├── mysocial/               # social network lab app
 ├── attandance-sys/
 │   ├── attendance-ms/      # attendance app (login, dashboard, db connection)
 │   └── attacker/           # attacker-side lab helper pages
+├── schema.sql              # tested schema + seed data for both apps
+├── db.php                  # DB connection for root lab pages (env credentials)
 ├── profile.php             # standalone lab page
 ├── sheet.php               # standalone lab page
 ├── labproject.zip          # archived lab snapshot

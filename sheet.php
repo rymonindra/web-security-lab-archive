@@ -1,4 +1,3 @@
-cat << 'EOF' > /var/www/html/labproject/attandance-sys/attendance-ms/sheet.php
 <?php
 // Enable verbose database error output for SQLMap automated mapping
 ini_set('display_errors', 1);
@@ -102,4 +101,3 @@ if ($sub_res && $sub_res->num_rows > 0) {
     </div>
 </body>
 </html>
-EOF
