@@ -9,15 +9,15 @@ An intentionally vulnerable PHP/MySQL lab for learning common web attacks (SQL i
 ## What this repository contains
 
 - `mysocial/` — a small social network lab app (register, login, posts, comments, likes, search, profile) with intentionally vulnerable code for practice.
-- `attandance-sys/attendance-ms/` — a faculty attendance management app (PHP/MySQL) with intentionally vulnerable login code for lab practice.
-- `attandance-sys/attacker/` — attacker-side helper pages used in the lab exercises.
+- `attendance-system/attendance-ms/` — a faculty attendance management app (PHP/MySQL) with intentionally vulnerable login code for lab practice.
+- `attendance-system/attacker/` — attacker-side helper pages used in the lab exercises.
 - `profile.php` and `sheet.php` — standalone PHP lab pages at the repository root.
 - `labproject.zip` and `attandance-sys.zip` — archived snapshots of the lab projects.
 - `schema.sql` — tested database schema and seed data for both apps.
 - `db.php` — database connection for the root lab pages (credentials from environment variables).
 - `config.example.php` — example database configuration with placeholders.
 
-Note: the folder name `attandance-sys` is misspelled; the spelling is kept for now so existing links and paths do not break.
+Note: the attendance folder was renamed to attendance-system to fix the earlier misspelling.
 
 ## Prerequisites
 
@@ -52,7 +52,7 @@ Note: the folder name `attandance-sys` is misspelled; the spelling is kept for n
 
 7. Verify the setup:
    - Social lab: open `http://localhost:8000/mysocial/login.php` and log in as `alice` / `change-me`.
-   - Attendance app: open `http://localhost:8000/attandance-sys/attendance-ms/login.php` and log in as `teacher1` / `change-me`.
+   - Attendance app: open `http://localhost:8000/attendance-system/attendance-ms/login.php` and log in as `teacher1` / `change-me`.
 
 ## Attack examples and defenses
 
@@ -95,7 +95,7 @@ A forged form on an attacker page that submits to the lab app using the victim's
 ```text
 cyber-security-lab/
 ├── mysocial/               # social network lab app
-├── attandance-sys/
+├── attendance-system/
 │   ├── attendance-ms/      # attendance app (login, dashboard, db connection)
 │   └── attacker/           # attacker-side lab helper pages
 ├── schema.sql              # tested schema + seed data for both apps
