@@ -4,6 +4,8 @@ An intentionally vulnerable PHP/MySQL lab for learning common web attacks (SQL i
 
 > **Disclaimer:** This project is intentionally vulnerable and for educational use only. Run it only in a local or isolated environment (for example, a local VM). Never deploy it publicly, and never attack real systems or systems you do not own. See [SECURITY.md](SECURITY.md).
 
+> **Split into separate repos:** [mysocial-web-security-lab](https://github.com/rymonindra/mysocial-web-security-lab) and [faculty-attendance-web-security-lab](https://github.com/rymonindra/faculty-attendance-web-security-lab). This repository is kept as the original collection/archive.
+
 ## What this repository contains
 
 - `mysocial/` — a small social network lab app (register, login, posts, comments, likes, search, profile) with intentionally vulnerable code for practice.
